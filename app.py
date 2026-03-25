@@ -26,7 +26,7 @@ if ctypes.windll.kernel32.GetLastError() == 183:  # ERROR_ALREADY_EXISTS
     sys.exit(0)
 
 # ── Версия и авто-обновление ─────────────────────────────
-APP_VERSION = "1.0"
+APP_VERSION = "1.01"
 GITHUB_REPO = "Apached-dev/Voiceflow_Speach_to_text"
 
 # ── Настройки ────────────────────────────────────────────
