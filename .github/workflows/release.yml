@@ -1,0 +1,43 @@
+name: Build & Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: |
+          pip install sounddevice scipy numpy pyperclip pyautogui pynput pillow pystray groq pyinstaller
+
+      - name: Generate icon
+        run: python create_icon.py
+
+      - name: Build EXE
+        run: pyinstaller VoiceFlow.spec --clean --noconfirm
+
+      - name: Publish Release
+        uses: softprops/action-gh-release@v2
+        with:
+          name: VoiceFlow ${{ github.ref_name }}
+          body: |
+            ## VoiceFlow ${{ github.ref_name }}
+
+            **Установка:** скачай `VoiceFlow.exe`, разблокируй (правой кнопкой → Свойства → Разблокировать) и запусти.
+
+            При первом запуске введи бесплатный API-ключ с [console.groq.com](https://console.groq.com/keys).
+          files: dist/VoiceFlow.exe
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

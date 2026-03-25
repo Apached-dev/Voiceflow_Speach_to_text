@@ -1,0 +1,12 @@
+build/
+dist/
+output/
+__pycache__/
+*.pyc
+*.pyo
+icon.ico
+groq_api_key.txt
+voiceflow_config.json
+voiceflow_error.log
+*.new
+*_upd.bat
