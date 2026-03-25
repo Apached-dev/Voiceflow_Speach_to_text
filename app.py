@@ -27,7 +27,7 @@ if ctypes.windll.kernel32.GetLastError() == 183:  # ERROR_ALREADY_EXISTS
 
 # ── Версия и авто-обновление ─────────────────────────────
 APP_VERSION = "1.0"
-GITHUB_REPO = "Apached-dev/voiceflow"
+GITHUB_REPO = "Apached-dev/Voiceflow_Speach_to_text"
 
 # ── Настройки ────────────────────────────────────────────
 MODEL_SIZE  = "medium"

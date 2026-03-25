@@ -84,4 +84,4 @@ frames[0].save(
     append_images=frames[1:],
     sizes=[(s, s) for s in sizes],
 )
-print("  icon.ico создан!")
+print("  icon.ico created!")
