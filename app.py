@@ -787,8 +787,7 @@ def load_model():
         error_msg[0] = "Ошибка API"
 
 _load_config()
-threading.Thread(target=load_model,    daemon=True).start()
-threading.Thread(target=_check_update, daemon=True).start()
+threading.Thread(target=load_model, daemon=True).start()
 animate()
 
 # ── Окно настроек ────────────────────────────────────────
@@ -934,6 +933,8 @@ def _check_update():
                     break
     except Exception:
         pass
+
+threading.Thread(target=_check_update, daemon=True).start()
 
 def _start_update(icon=None, item=None):
     if not update_info[0]:
